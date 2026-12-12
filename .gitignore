@@ -1,0 +1,60 @@
+# Android Studio / Gradle
+.gradle/
+.idea/
+*.iml
+local.properties
+
+# Build outputs (layout.buildDirectory is overridden to a local disk on the dev
+# machine via -PbuildDirOverride; a plain clone still writes here)
+build/
+*/build/
+.cxx/
+.kotlin/
+
+# Native / packaging leftovers
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+*.hprof
+
+# Signing material — never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Logs / scratch dumps (the dev machine keeps these in a local archive dir instead)
+*.log
+*.txt.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vendored llama.cpp (native OCR runtime, built by platform-android/src/main/cpp/CMakeLists.txt).
+# Only the C/C++ that CMake actually compiles is committed. The rest is upstream bloat
+# not needed to build libhuiguang_llama.so (reference vocab .gguf models, docs, web UI,
+# tests, benchmarks, examples, python conversion tools, CI) and would add ~150 MB to the repo.
+platform-android/src/main/cpp/llama.cpp-master/models/
+platform-android/src/main/cpp/llama.cpp-master/docs/
+platform-android/src/main/cpp/llama.cpp-master/ui/
+platform-android/src/main/cpp/llama.cpp-master/tests/
+platform-android/src/main/cpp/llama.cpp-master/benches/
+platform-android/src/main/cpp/llama.cpp-master/examples/
+platform-android/src/main/cpp/llama.cpp-master/conversion/
+platform-android/src/main/cpp/llama.cpp-master/gguf-py/
+platform-android/src/main/cpp/llama.cpp-master/scripts/
+platform-android/src/main/cpp/llama.cpp-master/media/
+platform-android/src/main/cpp/llama.cpp-master/skills/
+platform-android/src/main/cpp/llama.cpp-master/app/
+platform-android/src/main/cpp/llama.cpp-master/requirements/
+platform-android/src/main/cpp/llama.cpp-master/pocs/
+platform-android/src/main/cpp/llama.cpp-master/ci/
+platform-android/src/main/cpp/llama.cpp-master/.github/
+platform-android/src/main/cpp/llama.cpp-master/.gemini/
+platform-android/src/main/cpp/llama.cpp-master/.devops/
+platform-android/src/main/cpp/llama.cpp-master/.pi/
+
+# Local manual CMake build dir (contains absolute paths, never commit)
+platform-android/.cxx-manual/

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light (default). Keep in sync with GlassTokens.lightPalette.background -->
+    <color name="che_background">#F3F6FB</color>
+    <!-- 2026-12-11 icon: the new design uses a pure white plate (was accent blue). -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Startup: the window background and the Android 12 splash both use the app
+      background, so launch is "background -> content", never "black -> content".
+      values / values-night keep it right in both themes (minSdk 33, so the
+      windowSplashScreen* attributes are always available).
+    -->
+    <style name="Theme.Che" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/che_background</item>
+        <item name="android:windowSplashScreenBackground">@color/che_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

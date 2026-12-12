@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!--
+      P1.56: "All files access". The old models in Download/绘光 were written by adb /
+      an older system, and Android 13+ hides other apps' downloads from MediaStore, so
+      the folder import could never see them. This is a sideloaded GPL build (not a
+      Play release), and the permission is only ever used on 下载/绘光.
+    -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="绘光"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Che">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+              1.3.6 (.hgmind ecosystem): open a 绘光 source file from a file manager,
+              a chat app or 下载. The custom MIME is what 绘光 writes into MediaStore
+              for `.hgmind`, so the association survives the round trip.
+            -->
+            <intent-filter android:label="用绘光打开">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:mimeType="application/vnd.huiguang.mindmap" />
+                <data android:scheme="file" android:mimeType="application/vnd.huiguang.mindmap" />
+            </intent-filter>
+
+            <!--
+              Files that arrived by chat / USB have no stored MIME, so the picker
+              guesses: unknown extension -> octet-stream, .json -> application/json.
+              The content is validated before anything is imported.
+            -->
+            <intent-filter android:label="用绘光打开">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:scheme="file" android:mimeType="application/octet-stream" />
+                <data android:scheme="content" android:mimeType="application/json" />
+                <data android:scheme="file" android:mimeType="application/json" />
+            </intent-filter>
+
+            <!-- "分享到绘光" from the system share sheet. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.huiguang.mindmap" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
