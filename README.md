@@ -76,6 +76,10 @@ cd Huiguang
 :platform-android  Toast/日志/文件/MediaStore/模型下载（唯一平台实现）
 ```
 
+## 开发
+
+此项目由 AI 编译并构建：DeepSeek-v4.0-Pro、DeepSeek-v4.1-Flash、Kimi-k3.1-Pro、MiniMax-M4。
+
 ## 许可
 
 本项目以 **GNU General Public License v3.0** 发布，完整文本见 [LICENSE](LICENSE)。
