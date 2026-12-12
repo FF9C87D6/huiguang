@@ -61,7 +61,7 @@ cd Huiguang
 - 工具链：JDK 17 / AGP 9.1.1 / Gradle 9.3.1 / Kotlin 2.4.21 / compileSdk 37 / minSdk 33
 - NDK `28.2.13676358`、CMake `3.31.6`（端侧 llama.cpp 用）
 - release 用 debug 签名（可与 debug 包互相覆盖安装），产物默认在 `app/build/outputs/apk/release/`
-- `--offline` 只在有暖缓存的开发机上有效；公开 clone 请联网构建并去掉 `--offline`
+- `--offline` 仅在开发机上有效；公开 clone 请联网构建并去掉 `--offline`
 - 本机 JDK / 构建目录 / CMake staging 目录可按需重定位（可选，普通 clone 无需设置）：
   - `org.gradle.java.home`：指定 JDK（缺省用环境里的 JDK）
   - `buildDirOverride` / `cxxStagingDirOverride`：把构建产物与 CMake staging 挪出源码目录
