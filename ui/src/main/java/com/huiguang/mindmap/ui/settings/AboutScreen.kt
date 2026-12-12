@@ -96,6 +96,8 @@ fun AboutBody(
         AboutInfoRow("依赖", "Jetpack Compose · Haze · Miuix · Kyant Backdrop（液态玻璃）· LiteRT · Kotlin（各自许可）", tones)
         RowDivider(tones)
         AboutInfoRow("模型", "不随安装包分发；按需下载或本地导入，遵守各自许可", tones)
+        RowDivider(tones)
+        AboutInfoRow("开发", "由 AI 编译并构建：DeepSeek-v4.0-Pro · DeepSeek-v4.1-Flash · Kimi-k3.1-Pro · MiniMax-M4", tones)
     }
 
     Spacer(Modifier.height(Hyper.Space.xl))
